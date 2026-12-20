@@ -36,3 +36,30 @@ jobs:
           .venv/bin/python -m unittest discover -s tests -v
           if test -x "$(command -v node)" && test -f observatory/model.test.mjs; then node --test observatory/model.test.mjs; fi
           if test -f formal/run.py; then .venv/bin/python formal/run.py; fi
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Use pinned Python release
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.12'
+      - name: Check out exact public source without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git fetch --quiet --no-tags --depth=1 https://github.com/MichaelWave369/PhiPropulsion.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format='%H %s' HEAD
+      - name: Run scalar suite on native Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://pypi.org/simple --only-binary=:all: -r requirements-lock.txt
+          python -m unittest discover -s tests -v
