@@ -34,5 +34,5 @@ jobs:
         run: |
           set -euo pipefail
           .venv/bin/python -m unittest discover -s tests -v
-          if test -x "$(command -v node)" && test -f observatory/tests.mjs; then node --test observatory/tests.mjs; fi
+          if test -x "$(command -v node)" && test -f observatory/model.test.mjs; then node --test observatory/model.test.mjs; fi
           if test -f formal/run.py; then .venv/bin/python formal/run.py; fi
