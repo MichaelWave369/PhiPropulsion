@@ -1,0 +1,2 @@
+# Sole runtime dependency; wheel-only CPU baseline for Python 3.12.
+numpy==2.3.5

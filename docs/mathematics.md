@@ -1,0 +1,5 @@
+# Model boundary and corrections
+
+A finite 2D membrane uses displacement in m, time in s, fixed areal density m in kg/m², stiffness K in N/m, damping in kg/(m² s), and force density in N/m². The PDE is m u_tt = div(K grad u) − b u_t + f. Rectangular homogeneous eigenmodes are Cartesian sine or cosine products. Conservative flux must use the same face operator for both sides, and a Dirichlet half-cell face contributes twice the face coefficient. CFL is governed by a certified upper bound on the eigenvalues of the mass-distributed stiffness, not only by the nominal value of c.
+
+A centered second-order recurrence has an exact discrete energy identity independent of its error against the continuum solution. Positive input work and signed work cannot be conflated; absorber damping is dissipation, not an extra boundary flux term. A sponge is not PML. A large amplitude, scalar energy flux, or passive load fraction is not momentum or thrust. No special behavior of the golden ratio is assumed. Formal claims apply only to enumerated hypotheses and arithmetic.
