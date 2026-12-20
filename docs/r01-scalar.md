@@ -1,0 +1,7 @@
+# R01 · CPU scalar reference
+
+A 1 m square is sampled at cell centers. Displacement is in metres, time in seconds, mass per area in kg/m², stiffness in N/m, damping in kg/(m² s), and force per area in N/m². Positive material arrays are fixed at setup. There is no force, device or propulsion interpretation beyond a mathematical scalar membrane.
+
+The two adjacent cells receive equal and opposite contributions from each interior-face stiffness, calculated by a harmonic mean. Dirichlet uses odd reflection (a boundary conductance of twice local stiffness per face); Neumann has zero face flux. The diagonal mass and damping include cell area. The CFL check uses the maximum absolute row sum of M⁻¹A, a conservative spectral upper bound that includes wall contributions. Startup uses the second-order Taylor displacement with force and damping; per-step damping uses the centered velocity. An observer receives read-only copies, including the initial field.
+
+Tests cover an exact discrete sine frequency, smooth spatial/time refinement, a manufactured forcing function with nonzero initial velocity, operator symmetry and nonnegative form, zero-flux constants, unstable steps, and invalid input. They are numerical checks, not experimental measurements. Further source-free conservation and independent ledger verification are in R02. Physical interfaces, true open boundaries and flight are not verified.
