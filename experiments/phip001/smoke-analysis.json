@@ -1,0 +1,63 @@
+{
+  "schema": "phipropulsion.r06.protocol.v1",
+  "campaign": "PhiP001",
+  "kind": "smoke_nonconfirmatory",
+  "primary_metric": "D_receiver/W_plus",
+  "band_hz": [
+    0.5,
+    3
+  ],
+  "controls": [
+    "A1",
+    "I1",
+    "I2"
+  ],
+  "geometry_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "C3",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "E2",
+    "E3",
+    "F1",
+    "F2",
+    "F3",
+    "G1",
+    "G2",
+    "G3",
+    "H1",
+    "H2",
+    "H3",
+    "I1",
+    "I2",
+    "I3"
+  ],
+  "train_seeds": [
+    521,
+    1009,
+    27369
+  ],
+  "holdout_seeds": [
+    42,
+    8091,
+    99999
+  ],
+  "margin": 0.02,
+  "max_runs": 30,
+  "minimum_cells_per_feature": 6,
+  "minimum_cells_per_wavelength": 20,
+  "plot_labels": [
+    "Hz",
+    "scalar amplitude (m)",
+    "receiver loss / positive input"
+  ]
+}
