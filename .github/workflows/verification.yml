@@ -1,0 +1,38 @@
+name: First Momentum verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'relay/first-momentum-*']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Check out exact public source without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git fetch --quiet --no-tags --depth=1 https://github.com/MichaelWave369/PhiPropulsion.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format='%H %s' HEAD
+      - name: Install pinned public wheel in isolated venv
+        shell: bash
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --index-url https://pypi.org/simple --only-binary=:all: -r requirements-lock.txt
+      - name: Run tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python -m unittest discover -s tests -v
+          if test -x "$(command -v node)" && test -f observatory/tests.mjs; then node --test observatory/tests.mjs; fi
+          if test -f formal/run.py; then .venv/bin/python formal/run.py; fi
