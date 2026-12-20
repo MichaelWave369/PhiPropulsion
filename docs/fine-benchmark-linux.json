@@ -1,0 +1,39 @@
+{
+  "rows": [
+    {
+      "n": 64,
+      "steps": 320,
+      "dt_s": 0.008838834764831844,
+      "duration_s": 2.8284271247461903,
+      "sampled_relative_l2": 0.0002602093192775408
+    },
+    {
+      "n": 128,
+      "steps": 640,
+      "dt_s": 0.004419417382415922,
+      "duration_s": 2.8284271247461903,
+      "sampled_relative_l2": 6.504533515011408e-05
+    },
+    {
+      "n": 256,
+      "steps": 1280,
+      "dt_s": 0.002209708691207961,
+      "duration_s": 2.8284271247461903,
+      "sampled_relative_l2": 1.6260896656428485e-05
+    },
+    {
+      "n": 512,
+      "steps": 2560,
+      "dt_s": 0.0011048543456039805,
+      "duration_s": 2.8284271247461903,
+      "sampled_relative_l2": 4.0651968439229815e-06
+    }
+  ],
+  "observed_order": [
+    2.000155132295144,
+    2.000038782510404,
+    2.000009695609646
+  ],
+  "fine_gate_passed": true,
+  "reference": "smooth square Dirichlet mode, two periods; spatial/temporal co-refinement"
+}
