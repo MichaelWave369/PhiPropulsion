@@ -15,3 +15,5 @@ A separate fixed-angle interface check at N=128 compared the recorded reflected 
 The first real 390px browser run found horizontal overflow from a long run identity, which the layout fix resolved without relaxing the test. The native Windows tests are on a hosted runner, not WaveLab. The main branch had no platform-required checks or active rules at inspection; exact tested head and CI gates were applied procedurally before each merge. The experiment remains bounded and all confirmations and authorities stay local.
 
 The matched-input pilot ledger reported a maximum normalized cumulative closure residual of 1.35e−15 and an end residual of 1.49e−19 J. These quantify arithmetic conservation for this unchanged protocol, not model error. They do not relax geometry resolution or reflection requirements.
+
+Windows CI retry: the first R10 branch and PR runs completed the Linux job but the Windows job stopped before tests because its 3.12.12 x64 build was not published in the setup-python manifest. The Windows job now pins the listed 3.12.10 x64 release. No test or scientific threshold was removed or relaxed.
