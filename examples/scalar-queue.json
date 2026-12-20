@@ -1,0 +1,1 @@
+{"schema":"phipropulsion.pilot-queue.v1","jobs":[{"n":32,"kind":"tone","seed":0,"mode":"fixed"},{"n":32,"kind":"tone","seed":0,"mode":"matched_work"}]}
