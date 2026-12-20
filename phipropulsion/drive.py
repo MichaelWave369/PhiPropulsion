@@ -33,7 +33,7 @@ def _positive(receipt):
     return float(receipt["terms_J"]["W_plus"])
 
 
-def simulate(n=32,*,kind="tone",seed=0,mode="fixed",target=0.0001,material=None):
+def simulate(n=32,*,kind="tone",seed=0,mode="fixed",target=0.0001,material=None,capture_frames=False):
     if type(n) is not int or not 16<=n<=128 or mode not in ("fixed","matched_work"):
         raise ValueError("Unsupported scalar run")
     if type(target) not in (float,int) or not 1e-8<=target<=0.01:
@@ -43,12 +43,14 @@ def simulate(n=32,*,kind="tone",seed=0,mode="fixed",target=0.0001,material=None)
     steps=12*n
     dt=2.0/steps
     material=1.0 if material is None else material
-    points=[];inputs=[];times=[]
+    points=[];inputs=[];times=[];frames=[]
 
     def calc(amp,collect=False):
         f=drive(n,kind,seed,amp)
         def collect_at(k,t,u):
             times.append(t); points.append(float(u[int(0.88*n),n//2])); inputs.append(float(f(t)[int(0.11*n),n//2]))
+            if capture_frames and k%(3*n)==0:
+                frames.append({"time_s":t,"values":u.ravel().tolist()})
         kwargs=dict(stiffness=material,damping=receiver,receiver_damping=receiver,force=f)
         if collect: kwargs["observer"]=collect_at
         return run_ledger(n,steps,dt,**kwargs)
@@ -67,4 +69,4 @@ def simulate(n=32,*,kind="tone",seed=0,mode="fixed",target=0.0001,material=None)
                                     pilot_W_plus_J=pilot,achieved_W_plus_J=work,
                                     target_W_plus_J=target if mode=="matched_work" else None,
                                     accepted=bool(normalized)),
-            "sensor_m":points,"drive_density_N_m2":inputs,"time_s":times}
+            "sensor_m":points,"drive_density_N_m2":inputs,"time_s":times,"frames":frames}
